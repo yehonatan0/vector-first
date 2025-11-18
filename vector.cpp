@@ -1,9 +1,8 @@
 #include <iostream>
 #include <string>
-# include <vector>
 # include "vector.h"
 
-vector::vector(int n)
+vector::vector(int n = 10)
 {
 	if (n < 2)
 	{
@@ -63,7 +62,7 @@ int vector::pop_back()
 {
 	if (this->_size == 0)
 	{
-		throw std::out_of_range("error: pop from empty vector");
+		std::cout << "error: pop from empty vector";
 		return -9999;
 	}
 	this->_size--;
@@ -140,5 +139,15 @@ vector::vector(const vector& other)
 	{
 		this->_elements[i] = other._elements[i];
 	}
+}
+
+int& vector::operator[](int n)
+{
+	if (n < 0 || n >= this->_size)
+	{
+		std::cout << "error: the size is too big";
+		return this->_elements[0];
+	}
+	return this->_elements[n];
 }
 

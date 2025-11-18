@@ -12,7 +12,7 @@ private:
 
 	
 public:
-	vector(int n);
+	vector(int n = 10);
 	vector(const vector& other);
 	~vector();
 	int size() const;
@@ -25,5 +25,6 @@ public:
 	void resize(int n);
 	void assign(int val);
 	void resize(int n,const int& val);
+	int& operator[](int n);
 
 };
