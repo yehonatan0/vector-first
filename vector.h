@@ -13,6 +13,7 @@ private:
 	
 public:
 	vector(int n);
+	vector(const vector& other);
 	~vector();
 	int size() const;
 	int capacity() const;

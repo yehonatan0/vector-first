@@ -130,3 +130,15 @@ void vector::resize(int n, const int& val)
 	this->_size = n;
 }
 
+vector::vector(const vector& other)
+{
+	this->_size = other._size;
+	this->_capacity = other._capacity;
+	this->_resize_factor = other._resize_factor;
+	this->_elements = new int[this->_capacity];
+	for (int i = 0; i < this->_size; i++)
+	{
+		this->_elements[i] = other._elements[i];
+	}
+}
+
